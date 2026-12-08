@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('title','Quiz | LINGUA')
+@section('heading','Quiz Bahasa Inggris')
+@section('content')<div class="page-intro"><p>Kerjakan latihan dan lihat hasilnya secara otomatis. Setiap quiz hanya bisa dikerjakan satu kali.</p></div><div class="cards-grid">@forelse($quizzes as $quiz)<article class="content-card quiz-card"><span class="card-icon yellow">✓</span><span class="tag">{{ $quiz->duration }} menit</span><h3>{{ $quiz->title }}</h3><p>{{ $quiz->description }}</p><div class="card-bottom"><small>{{ $quiz->questions_count }} soal</small>@if(isset($results[$quiz->id]))<span class="status done">Nilai: {{ $results[$quiz->id]->score }}</span>@else<a href="{{ route('student.quizzes.show',$quiz) }}">Mulai quiz →</a>@endif</div></article>@empty<div class="empty-state">Belum ada quiz yang diterbitkan guru.</div>@endforelse</div>@endsection

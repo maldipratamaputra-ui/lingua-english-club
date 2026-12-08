@@ -1,0 +1,5 @@
+<?php $__env->startSection('title','Pengumuman | LINGUA'); ?>
+<?php $__env->startSection('heading','Pengumuman'); ?>
+<?php $__env->startSection('content'); ?><div class="stack-list"><?php $__empty_1 = true; $__currentLoopData = $announcements; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $announcement): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?><article class="panel announcement-card"><small class="eyebrow"><?php echo e($announcement->created_at->format('d F Y')); ?></small><h2><?php echo e($announcement->title); ?></h2><p><?php echo e($announcement->body); ?></p></article><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?><div class="empty-state">Belum ada pengumuman.</div><?php endif; ?></div><?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\LINGUA_English_Club_fixed (2)\lingua_laravel\resources\views/announcements/index.blade.php ENDPATH**/ ?>

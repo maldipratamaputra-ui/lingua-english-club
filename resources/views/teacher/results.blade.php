@@ -1,0 +1,4 @@
+@extends('layouts.app')
+@section('title','Nilai Quiz | LINGUA')
+@section('heading','Hasil Quiz Siswa')
+@section('content')<section class="panel"><div class="section-head compact"><div><span class="eyebrow">ASSESSMENT</span><h2>Semua hasil quiz</h2></div></div><div class="table-wrap"><table><thead><tr><th>Nama siswa</th><th>Email</th><th>Quiz</th><th>Nilai</th><th>Benar</th><th>Tanggal</th></tr></thead><tbody>@forelse($results as $result)<tr><td><b>{{ $result->user->name }}</b></td><td>{{ $result->user->email }}</td><td>{{ $result->quiz->title }}</td><td><span class="score-pill">{{ $result->score }}</span></td><td>{{ $result->correct_count }}/{{ $result->total_questions }}</td><td>{{ $result->completed_at->format('d M Y H:i') }}</td></tr>@empty<tr><td colspan="6" class="empty-cell">Belum ada hasil quiz yang masuk.</td></tr>@endforelse</tbody></table></div></section>@endsection
